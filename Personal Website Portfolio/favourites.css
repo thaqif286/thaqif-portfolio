@@ -1,0 +1,1472 @@
+/* ==========================================================================
+   favourites.css  (load after style.css)
+   The "Favourites" page: songs, football club and other favourites.
+   Uses the tokens from style.css. Every class starts with "fv-".
+
+   1. Intro & section headings
+   2. Songs (dark section, iOS "now playing" style cards)
+   3. Club (Arsenal, CSS only)
+   4. More favourites
+   5. Closing band
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Intro & section headings
+   ========================================================================== */
+.fv-intro {
+  padding-block: 88px 72px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 39px,
+    rgba(8, 36, 243, 0.07) 39px,
+    rgba(8, 36, 243, 0.07) 40px
+  );
+}
+
+.fv-title {
+  font-size: clamp(3.4rem, 10vw, 8.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.fv-lead {
+  max-width: 34em;
+  margin-top: 28px;
+  font-size: 1.25rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.fv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-bottom: 56px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.fv-head h2 {
+  font-size: clamp(2.3rem, 5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.fv-head p {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 900px) {
+  .fv-intro {
+    padding-block: 56px 48px;
+  }
+
+  .fv-head {
+    margin-bottom: 40px;
+  }
+}
+
+/* ==========================================================================
+   2. Songs
+   A dark section. Each song is a tinted "now playing" card (like the iOS
+   lock screen): cover art, title and artist, a thick progress bar, and
+   back / play / forward controls. Played by songs.js.
+   ========================================================================== */
+.fv-songs {
+  color: #ffffff;
+  background-color: var(--ink);
+}
+
+.fv-songs .fv-head {
+  border-bottom-color: rgba(255, 255, 255, 0.4);
+}
+
+.fv-songs .fv-head p {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.fv-tracklist {
+  display: grid;
+  gap: 24px;
+}
+
+/* ---------- The card (tinted by each song's colour) ---------- */
+.fv-song {
+  --tab: var(--tab-sun);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-areas:
+    "disc info"
+    "deck deck";
+  gap: 24px 22px;
+  padding: 26px 28px 22px;
+  background-color: color-mix(in srgb, var(--tab) 20%, #0b0e2e);
+  border: 1px solid color-mix(in srgb, var(--tab) 22%, transparent);
+  border-radius: 28px;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.fv-song.is-playing {
+  background-color: color-mix(in srgb, var(--tab) 30%, #0b0e2e);
+  border-color: color-mix(in srgb, var(--tab) 60%, transparent);
+}
+
+/* ---------- Cover art ---------- */
+.fv-disc {
+  grid-area: disc;
+  align-self: start;
+  width: 96px;
+  height: 96px;
+  background-color: color-mix(in srgb, var(--tab) 40%, #0b0e2e);
+  border-radius: 16px;
+  box-shadow: 0 12px 22px -10px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.fv-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cover gently grows while playing */
+.fv-song.is-playing .fv-disc {
+  transform: scale(1.04);
+}
+
+/* ---------- Title, artist, text ---------- */
+.fv-song-info {
+  grid-area: info;
+  min-width: 0;
+  padding-right: 48px; /* room for the equaliser */
+}
+
+.fv-song-info h3 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.fv-artist {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--tab) 70%, #ffffff);
+  opacity: 0.9;
+}
+
+.fv-why {
+  max-width: 52ch;
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- Equaliser, top right ---------- */
+.fv-now {
+  position: absolute;
+  top: 28px;
+  right: 30px;
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+}
+
+.fv-song.is-playing .fv-now {
+  opacity: 1;
+}
+
+.fv-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.fv-eq i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  background-color: color-mix(in srgb, var(--tab) 60%, #ffffff);
+  border-radius: 2px;
+  transform: scaleY(0.3);
+  transform-origin: bottom;
+  animation: fv-eq 0.8s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.fv-eq i:nth-child(2) {
+  animation-delay: -0.3s;
+  animation-duration: 0.6s;
+}
+
+.fv-eq i:nth-child(3) {
+  animation-delay: -0.5s;
+  animation-duration: 0.9s;
+}
+
+.fv-eq i:nth-child(4) {
+  animation-delay: -0.2s;
+  animation-duration: 0.7s;
+}
+
+.fv-song.is-playing .fv-eq i {
+  animation-play-state: running;
+}
+
+@keyframes fv-eq {
+  from {
+    transform: scaleY(0.25);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ---------- Player ---------- */
+.fv-deck {
+  grid-area: deck;
+  min-width: 0;
+}
+
+/* Plain browser player, used only if JavaScript is off */
+.fv-deck audio {
+  width: 100%;
+}
+
+.fv-custom {
+  display: grid;
+  gap: 14px;
+}
+
+.fv-custom[hidden] {
+  display: none;
+}
+
+/* Progress row: elapsed, bar, time */
+.fv-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.fv-time {
+  min-width: 3.4ch;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--tab) 55%, #ffffff);
+  opacity: 0.85;
+}
+
+.fv-dur {
+  text-align: right;
+}
+
+/* Sliders: thick rounded bar, thumb appears on hover */
+.fv-seek,
+.fv-volume {
+  --p: 0%;
+
+  height: 10px;
+  margin: 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--tab) 45%, #ffffff) var(--p),
+    rgba(255, 255, 255, 0.2) var(--p)
+  );
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.fv-seek {
+  flex: 1;
+  min-width: 0;
+}
+
+.fv-volume {
+  width: 90px;
+  height: 6px;
+}
+
+.fv-seek::-webkit-slider-runnable-track,
+.fv-volume::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.fv-seek::-moz-range-track,
+.fv-volume::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.fv-seek::-webkit-slider-thumb,
+.fv-volume::-webkit-slider-thumb {
+  width: 0;
+  height: 0;
+  background-color: #ffffff;
+  border: 0;
+  border-radius: 50%;
+  transition:
+    width 0.15s ease,
+    height 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.fv-seek::-moz-range-thumb,
+.fv-volume::-moz-range-thumb {
+  width: 0;
+  height: 0;
+  background-color: #ffffff;
+  border: 0;
+  border-radius: 50%;
+}
+
+.fv-seek:hover::-webkit-slider-thumb,
+.fv-seek:focus-visible::-webkit-slider-thumb,
+.fv-volume:hover::-webkit-slider-thumb,
+.fv-volume:focus-visible::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -2px;
+}
+
+.fv-seek:hover::-moz-range-thumb,
+.fv-seek:focus-visible::-moz-range-thumb,
+.fv-volume:hover::-moz-range-thumb,
+.fv-volume:focus-visible::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+}
+
+.fv-seek:focus-visible,
+.fv-volume:focus-visible,
+.fv-play:focus-visible,
+.fv-skip:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* Controls row: [empty] [back play forward] [volume] */
+.fv-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.fv-transport {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 7vw, 64px);
+}
+
+.fv-skip,
+.fv-play {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #f4eaea;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    opacity 0.2s ease;
+}
+
+.fv-skip {
+  width: 44px;
+  height: 44px;
+}
+
+.fv-skip svg {
+  width: 36px;
+  height: 36px;
+}
+
+.fv-fwd svg {
+  transform: scaleX(-1);
+}
+
+.fv-play {
+  width: 60px;
+  height: 60px;
+}
+
+.fv-play svg {
+  grid-area: 1 / 1;
+  width: 48px;
+  height: 48px;
+}
+
+.fv-skip:hover,
+.fv-play:hover {
+  transform: scale(1.1);
+}
+
+.fv-skip:active,
+.fv-play:active {
+  transform: scale(0.92);
+  opacity: 0.7;
+}
+
+.fv-icon-pause {
+  display: none;
+}
+
+.fv-song.is-playing .fv-icon-play {
+  display: none;
+}
+
+.fv-song.is-playing .fv-icon-pause {
+  display: block;
+}
+
+.fv-vol {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.fv-vol svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+/* Text for screen readers only */
+.fv-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.fv-msg {
+  margin-top: 10px;
+  font-size: 0.92rem;
+  color: var(--tab-sun);
+}
+
+.fv-msg:empty {
+  display: none;
+}
+
+/* Phones and tablets have their own volume buttons */
+@media (max-width: 640px), (pointer: coarse) {
+  .fv-vol {
+    display: none;
+  }
+
+  .fv-controls {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .fv-controls > span {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .fv-song {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 20px 16px;
+    padding: 22px 20px 18px;
+    border-radius: 24px;
+  }
+
+  .fv-disc {
+    width: 76px;
+    height: 76px;
+    border-radius: 14px;
+  }
+
+  .fv-now {
+    top: 24px;
+    right: 22px;
+  }
+
+  .fv-progress {
+    gap: 10px;
+  }
+}
+
+/* ==========================================================================
+   3. Club (Arsenal), CSS only
+   - Tabs: hidden radio buttons + labels
+   - Goal!: hidden checkbox + label
+   - Best night: replays by itself each time its tab opens
+   ========================================================================== */
+.fv-club {
+  --arsenal-red: #ef0107;
+  --arsenal-navy: #063672;
+  --arsenal-gold: #9c824a;
+
+  padding-bottom: 104px;
+}
+
+.fv-club-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 72px;
+}
+
+/* ---------- Scarf card ---------- */
+.fv-scarf {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 420px;
+  padding: 40px;
+  color: #ffffff;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--arsenal-red) 0 36px,
+    #ffffff 36px 72px
+  );
+  background-size: 72px 100%;
+  border-radius: var(--radius-card);
+  box-shadow: -12px 12px 0 var(--arsenal-navy);
+  overflow: hidden;
+}
+
+/* Scarf fringe along the bottom edge */
+.fv-scarf::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 14px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--arsenal-navy) 0 4px,
+    transparent 4px 9px
+  );
+  pointer-events: none;
+}
+
+/* The stripes flow on hover, and while cheering */
+.fv-scarf:hover,
+.fv-scarf:has(.fv-goal-toggle:checked) {
+  animation: fv-flow 2.4s linear infinite;
+}
+
+@keyframes fv-flow {
+  to {
+    background-position-x: 72px;
+  }
+}
+
+/* Crest: a background image, so no broken-image icon if the file is missing */
+.fv-crest {
+  width: 120px;
+  height: 120px;
+  margin-bottom: auto;
+  background: #ffffff url("club-crest.png") center / 68% no-repeat;
+  border-radius: 50%;
+  box-shadow: 0 10px 20px -10px rgba(5, 8, 70, 0.6);
+}
+
+.fv-scarf h3,
+.fv-motto {
+  padding: 6px 14px;
+}
+
+.fv-scarf h3 {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  background-color: var(--arsenal-red);
+}
+
+.fv-motto {
+  max-width: 28ch;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: #ffffff;
+  border-left: 5px solid var(--arsenal-gold);
+}
+
+/* ---------- Goal button (checkbox + label) ---------- */
+.fv-goal-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.fv-goal {
+  margin-top: 10px;
+  padding: 13px 30px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  background-color: var(--arsenal-navy);
+  border: 3px solid #ffffff;
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease;
+}
+
+.fv-goal:hover {
+  background-color: var(--ink);
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+.fv-goal:active {
+  transform: scale(0.94);
+}
+
+.fv-goal-toggle:focus-visible ~ .fv-goal {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.fv-chant {
+  display: none;
+  padding: 4px 12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: #ffffff;
+  background-color: var(--arsenal-navy);
+}
+
+.fv-goal-toggle:checked ~ .fv-chant {
+  display: block;
+  animation: fv-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes fv-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* Confetti burst made from box-shadows */
+.fv-burst {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow:
+    0 -90px 0 #ffd23f,
+    64px -64px 0 var(--arsenal-navy),
+    90px 0 0 #ffd23f,
+    64px 64px 0 var(--arsenal-navy),
+    0 90px 0 #ffd23f,
+    -64px 64px 0 var(--arsenal-navy),
+    -90px 0 0 #ffd23f,
+    -64px -64px 0 var(--arsenal-navy),
+    0 -140px 0 var(--arsenal-gold),
+    100px -100px 0 var(--arsenal-gold),
+    140px 0 0 var(--arsenal-gold),
+    100px 100px 0 var(--arsenal-gold),
+    0 140px 0 var(--arsenal-gold),
+    -100px 100px 0 var(--arsenal-gold),
+    -140px 0 0 var(--arsenal-gold),
+    -100px -100px 0 var(--arsenal-gold);
+}
+
+.fv-goal-toggle:checked ~ .fv-burst {
+  animation: fv-burst 0.9s ease-out;
+}
+
+@keyframes fv-burst {
+  from {
+    transform: scale(0.1);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* ---------- Tabs (radio buttons) ---------- */
+.fv-matchday {
+  position: relative;
+}
+
+.fv-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.fv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fv-tab {
+  padding: 12px 22px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  background-color: color-mix(in srgb, var(--t) 28%, #ffffff);
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.fv-tab:hover {
+  background-color: color-mix(in srgb, var(--t) 50%, #ffffff);
+}
+
+/* Selected tab: solid colour, same as the panel's top edge */
+#fvr-club:checked ~ .fv-tabs [for="fvr-club"],
+#fvr-player:checked ~ .fv-tabs [for="fvr-player"],
+#fvr-night:checked ~ .fv-tabs [for="fvr-night"] {
+  color: #ffffff;
+  background-color: var(--t);
+}
+
+#fvr-night:checked ~ .fv-tabs [for="fvr-night"] {
+  color: var(--ink);
+}
+
+#fvr-club:focus-visible ~ .fv-tabs [for="fvr-club"],
+#fvr-player:focus-visible ~ .fv-tabs [for="fvr-player"],
+#fvr-night:focus-visible ~ .fv-tabs [for="fvr-night"] {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Panels ---------- */
+.fv-panel {
+  display: none;
+  padding: 32px 36px 30px;
+  background-color: #ffffff;
+  border-top: 8px solid var(--t);
+  border-radius: 0 var(--radius-card) var(--radius-card) var(--radius-card);
+  box-shadow: 0 22px 32px -26px rgba(18, 22, 58, 0.45);
+  animation: fv-open 0.35s ease;
+}
+
+#fvr-club:checked ~ .fv-p-club,
+#fvr-player:checked ~ .fv-p-player,
+#fvr-night:checked ~ .fv-p-night {
+  display: block;
+}
+
+#fvr-player:checked ~ .fv-p-player {
+  display: grid;
+}
+
+@keyframes fv-open {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.fv-panel dl > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.fv-panel dl > div:first-child {
+  border-top: 0;
+}
+
+.fv-panel dt {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--arsenal-navy);
+}
+
+/* ---------- Favourite player ---------- */
+.fv-player {
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+}
+
+.fv-shirt-wrap {
+  filter: drop-shadow(0 14px 14px rgba(18, 22, 58, 0.3));
+  transition: transform 0.3s ease;
+}
+
+.fv-player:hover .fv-shirt-wrap {
+  transform: rotate(-4deg) scale(1.05);
+}
+
+.fv-shirt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 150px;
+  aspect-ratio: 1 / 1.05;
+  padding-top: 14px;
+  color: #ffffff;
+  background: linear-gradient(
+    90deg,
+    #ffffff 0 22%,
+    var(--arsenal-red) 22% 78%,
+    #ffffff 78% 100%
+  );
+  clip-path: polygon(
+    30% 0,
+    40% 7%,
+    60% 7%,
+    70% 0,
+    100% 20%,
+    88% 40%,
+    78% 33%,
+    78% 100%,
+    22% 100%,
+    22% 33%,
+    12% 40%,
+    0 20%
+  );
+}
+
+.fv-shirt-name {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.fv-shirt-number {
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.fv-player-text h3 {
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.fv-player-role {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--arsenal-red);
+}
+
+.fv-player-text p:last-child {
+  max-width: 36ch;
+  margin-top: 14px;
+  color: var(--ink-muted);
+}
+
+/* ---------- Best night: plays by itself when the tab opens ---------- */
+.fv-night-label {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.fv-score {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.fv-team {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.fv-team:last-child {
+  text-align: right;
+}
+
+.fv-digits {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  background-color: var(--ink);
+  border-radius: 8px;
+}
+
+.fv-digits i {
+  font-style: normal;
+  opacity: 0.6;
+}
+
+/* The home score is a CSS counter driven by an animated variable */
+@property --g {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 3;
+}
+
+.fv-p-night {
+  animation:
+    fv-open 0.35s ease,
+    fv-score 6s step-end both;
+}
+
+.fv-home {
+  counter-reset: g var(--g);
+}
+
+.fv-home::before {
+  content: counter(g);
+}
+
+@keyframes fv-score {
+  0% {
+    --g: 0;
+  }
+
+  64.4% {
+    --g: 1;
+  }
+
+  77.8% {
+    --g: 2;
+  }
+
+  83.3%,
+  100% {
+    --g: 3;
+  }
+}
+
+.fv-timeline {
+  position: relative;
+  height: 8px;
+  margin-top: 28px;
+  background-color: var(--mist);
+  border-radius: 999px;
+}
+
+.fv-fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--arsenal-red);
+  border-radius: 999px;
+  animation: fv-run 6s linear both;
+}
+
+@keyframes fv-run {
+  from {
+    width: 0;
+  }
+}
+
+.fv-dot {
+  position: absolute;
+  top: 50%;
+  left: var(--at);
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  background-color: #ffffff;
+  border: 3px solid var(--arsenal-navy);
+  border-radius: 50%;
+  animation: fv-dot-in 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d) both;
+}
+
+@keyframes fv-dot-in {
+  from {
+    transform: scale(0);
+  }
+}
+
+.fv-goals {
+  margin-top: 22px;
+  list-style: none;
+}
+
+.fv-goals li {
+  display: flex;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px dashed var(--line);
+  animation: fv-goal-in 0.4s ease var(--d) both;
+}
+
+@keyframes fv-goal-in {
+  from {
+    opacity: 0.2;
+    transform: translateX(-8px);
+  }
+}
+
+.fv-goals span {
+  min-width: 3ch;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--arsenal-red);
+}
+
+.fv-clock {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink-muted);
+  animation: fv-goal-in 0.4s ease 6s both;
+}
+
+.fv-night-note {
+  margin-top: 12px;
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+}
+
+/* ---------- Club responsive ---------- */
+@media (max-width: 900px) {
+  .fv-club {
+    padding-bottom: 80px;
+  }
+
+  .fv-club-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .fv-scarf {
+    min-height: 340px;
+    padding: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .fv-scarf {
+    box-shadow: -8px 8px 0 var(--arsenal-navy);
+  }
+
+  .fv-tab {
+    flex: 1 1 auto;
+    padding-inline: 12px;
+    font-size: 0.92rem;
+    text-align: center;
+  }
+
+  .fv-panel {
+    padding: 26px 22px 24px;
+  }
+
+  .fv-panel dl > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  #fvr-player:checked ~ .fv-p-player {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 20px;
+  }
+
+  .fv-score {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 8px;
+  }
+
+  .fv-team:last-child {
+    text-align: center;
+  }
+}
+
+/* ==========================================================================
+   4. More favourites
+   ========================================================================== */
+.fv-more {
+  background-color: var(--mist);
+}
+
+.fv-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 44px 28px;
+  padding-top: 18px; /* room for the tabs */
+}
+
+.fv-fact {
+  --tab: var(--tab-sun);
+
+  position: relative;
+  min-height: 150px;
+  padding: 28px 26px 26px;
+  background-color: #ffffff;
+  border-top: 6px solid var(--tab);
+  border-radius: 0 var(--radius-card) var(--radius-card) var(--radius-card);
+}
+
+.fv-fact::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: 0;
+  width: 76px;
+  height: 18px;
+  background-color: var(--tab);
+  border-radius: 6px 6px 0 0;
+}
+
+.fv-fact h3 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+.fv-fact p {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* This or that: two pills per row, my pick is filled in */
+.fv-either-title {
+  margin-top: 80px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.fv-either {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px 24px;
+  margin-top: 24px;
+  list-style: none;
+}
+
+.fv-either li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.fv-either span {
+  padding: 12px 16px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-align: center;
+  color: var(--ink-muted);
+  background-color: transparent;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+}
+
+.fv-either .is-picked {
+  color: var(--ink);
+  background-color: var(--tab-sun);
+  border-color: var(--ink);
+}
+
+/* ==========================================================================
+   5. Closing band
+   ========================================================================== */
+.fv-close {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  color: #ffffff;
+  background-color: var(--cobalt);
+  background-image: var(--ruled);
+}
+
+.fv-close p {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.fv-close .btn {
+  color: var(--ink);
+  background-color: var(--tab-sun);
+  border-color: var(--tab-sun);
+}
+
+.fv-close .btn:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+}
+
+.fv-close .btn:focus-visible {
+  outline-color: var(--tab-sun);
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .fv-eq i,
+  .fv-scarf:hover,
+  .fv-scarf:has(.fv-goal-toggle:checked),
+  .fv-panel,
+  .fv-p-night,
+  .fv-fill,
+  .fv-dot,
+  .fv-goals li,
+  .fv-clock,
+  .fv-burst,
+  .fv-chant {
+    animation: none !important;
+  }
+
+  .fv-song,
+  .fv-disc {
+    transition: none;
+  }
+
+  .fv-player:hover .fv-shirt-wrap {
+    transform: none;
+  }
+}
+
+/* ===== Favourite movies (paste at the END of favourites.css) ===== */
+.fv-movies {
+  color: #fff;
+  background-color: #17130c;
+}
+.fv-movies .fv-head {
+  border-bottom-color: rgba(255, 255, 255, 0.4);
+}
+.fv-movies .fv-head p {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.fv-cinema {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 40px;
+  min-height: 460px;
+  padding: 40px;
+  border-radius: 24px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.fv-film-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.fv-film {
+  display: none;
+  grid-area: 1 / 1;
+}
+/* Plain tinted backdrop of the chosen movie (no image, images go in the posters only) */
+.fv-film::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--accent) 22%, #17130c);
+}
+.fv-film h3 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.fv-film p {
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.82);
+}
+.fv-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+.fv-meta span {
+  padding: 2px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+}
+.fv-trailer {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 11px 22px;
+  font-weight: 700;
+  color: #17130c;
+  background: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.fv-trailer:hover {
+  background: var(--accent);
+}
+.fv-film .fv-credits {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* Poster stack: --x is the position, the chosen one sits in front */
+.fv-posters {
+  position: relative;
+  grid-area: 1 / 2;
+  height: 300px;
+}
+.fv-poster {
+  --x: 0%;
+  --s: 0.82;
+  position: absolute;
+  top: 0;
+  left: 18%;
+  display: flex;
+  align-items: flex-end;
+  width: 64%;
+  height: 100%;
+  padding: 18px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  background:
+    linear-gradient(transparent 55%, rgba(0, 0, 0, 0.85)),
+    var(--img) center / cover,
+    color-mix(in srgb, var(--accent) 55%, #17130c);
+  border-radius: 20px;
+  box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.8);
+  transform: translateX(var(--x)) scale(var(--s));
+  transition: transform 0.45s ease;
+  cursor: pointer;
+}
+
+#fv-m1:checked ~ .fv-film-1 {
+  display: block;
+}
+#fv-m1:checked ~ .fv-posters .fv-poster-1 {
+  --s: 1;
+  z-index: 2;
+}
+#fv-m1:checked ~ .fv-posters .fv-poster-2 {
+  --x: 28%;
+}
+#fv-m1:checked ~ .fv-posters .fv-poster-3 {
+  --x: -28%;
+}
+#fv-m1:focus-visible ~ .fv-posters .fv-poster-1 {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+#fv-m2:checked ~ .fv-film-2 {
+  display: block;
+}
+#fv-m2:checked ~ .fv-posters .fv-poster-2 {
+  --s: 1;
+  z-index: 2;
+}
+#fv-m2:checked ~ .fv-posters .fv-poster-3 {
+  --x: 28%;
+}
+#fv-m2:checked ~ .fv-posters .fv-poster-1 {
+  --x: -28%;
+}
+#fv-m2:focus-visible ~ .fv-posters .fv-poster-2 {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+#fv-m3:checked ~ .fv-film-3 {
+  display: block;
+}
+#fv-m3:checked ~ .fv-posters .fv-poster-3 {
+  --s: 1;
+  z-index: 2;
+}
+#fv-m3:checked ~ .fv-posters .fv-poster-1 {
+  --x: 28%;
+}
+#fv-m3:checked ~ .fv-posters .fv-poster-2 {
+  --x: -28%;
+}
+#fv-m3:focus-visible ~ .fv-posters .fv-poster-3 {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .fv-cinema {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px;
+  }
+  .fv-posters {
+    grid-area: auto;
+    grid-row: 1;
+    height: 220px;
+  }
+  .fv-film {
+    grid-area: auto;
+    grid-row: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fv-poster {
+    transition: none;
+  }
+}

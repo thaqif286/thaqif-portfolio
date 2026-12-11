@@ -1,0 +1,358 @@
+/* ==========================================================================
+   gallery.css  (load after style.css)
+   New Gallery layout for "The Catalogue". No JavaScript needed.
+   Uses the tokens from style.css. Every class starts with "gl-".
+
+   1. Intro
+   2. The board (prints pinned on a blue ruled board)
+   3. Viewer (full-screen photo, done with :target)
+   4. Responsive & motion
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Intro
+   ========================================================================== */
+.gl-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  align-items: end;
+  gap: 32px 64px;
+  padding-block: 88px 64px;
+}
+
+.gl-title {
+  font-size: clamp(3.4rem, 10vw, 8.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.gl-lead {
+  max-width: 28em;
+  padding-bottom: 8px;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   2. The board
+   Seven prints on a 6-column grid. Sizes are mixed on purpose: one large
+   print, a tall one, a wide one, and the video.
+   ========================================================================== */
+.gl-board-section {
+  padding-block: 88px 112px;
+  overflow-x: clip;
+  background-color: var(--cobalt);
+  background-image: var(--ruled);
+}
+
+.gl-board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: clamp(96px, 11vw, 150px);
+  gap: 28px;
+}
+
+/* Placement: grid-area is row-start / col-start / row-end / col-end */
+.gl-a {
+  grid-area: 1 / 1 / 4 / 5;
+}
+
+.gl-b {
+  grid-area: 1 / 5 / 3 / 7;
+}
+
+.gl-c {
+  grid-area: 3 / 5 / 5 / 7;
+}
+
+.gl-v {
+  grid-area: 4 / 1 / 7 / 4;
+}
+
+.gl-d {
+  grid-area: 4 / 4 / 7 / 5;
+}
+
+.gl-e {
+  grid-area: 5 / 5 / 7 / 7;
+}
+
+.gl-f {
+  grid-area: 7 / 1 / 9 / 7;
+}
+
+/* One print */
+.gl-item {
+  --tab: var(--tab-sun);
+  --tilt: 0deg;
+
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 0;
+  color: var(--ink);
+  background-color: #ffffff;
+  border-radius: var(--radius-card);
+  box-shadow: -8px 8px 0 var(--tab);
+  transform: rotate(var(--tilt));
+  animation: gl-pin 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.gl-item:hover,
+.gl-item:focus-within {
+  z-index: 2;
+  box-shadow: -12px 12px 0 var(--tab);
+  transform: rotate(0deg) translateY(-4px);
+}
+
+/* The photos arrive one after another */
+.gl-item:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.gl-item:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.gl-item:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.gl-item:nth-child(5) {
+  animation-delay: 0.32s;
+}
+
+.gl-item:nth-child(6) {
+  animation-delay: 0.4s;
+}
+
+.gl-item:nth-child(7) {
+  animation-delay: 0.48s;
+}
+
+@keyframes gl-pin {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(6deg);
+  }
+}
+
+/* The picture fills the space between the border and the caption.
+   If a photo is missing, the pale block stays and the alt text shows. */
+.gl-item a,
+.gl-media {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--mist);
+  border-radius: 3px;
+}
+
+.gl-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gl-item a:hover img {
+  transform: scale(1.04);
+}
+
+.gl-item a:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+.gl-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: var(--ink);
+}
+
+.gl-item figcaption {
+  padding: 11px 4px 13px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* ==========================================================================
+   3. Viewer
+   A photo opens full screen when its link (#p1, #p2 ...) is the target.
+   ========================================================================== */
+.gl-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background-color: rgba(18, 22, 58, 0.94);
+}
+
+.gl-lightbox:target {
+  display: flex;
+  animation: gl-fade 0.25s ease;
+}
+
+@keyframes gl-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.gl-lightbox img {
+  width: auto;
+  max-width: min(100%, 1100px);
+  height: auto;
+  max-height: 72vh;
+  object-fit: contain;
+  background-color: var(--mist);
+  border: 10px solid #ffffff;
+  border-radius: var(--radius-card);
+}
+
+.gl-lightbox-caption {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.gl-lightbox-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gl-btn {
+  padding: 10px 22px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.gl-btn:hover {
+  color: var(--ink);
+  background-color: #ffffff;
+  border-color: #ffffff;
+}
+
+.gl-btn-close {
+  color: var(--ink);
+  background-color: var(--tab-sun);
+  border-color: var(--tab-sun);
+}
+
+.gl-btn:focus-visible {
+  outline: 3px solid var(--tab-sun);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   4. Responsive & motion
+   ========================================================================== */
+
+/* Tablets: two columns, big prints first */
+@media (max-width: 900px) {
+  .gl-intro {
+    grid-template-columns: 1fr;
+    padding-block: 56px 40px;
+  }
+
+  .gl-board-section {
+    padding-block: 64px 80px;
+  }
+
+  .gl-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 36px 24px;
+  }
+
+  .gl-item {
+    grid-area: auto;
+  }
+
+  .gl-item a,
+  .gl-media {
+    flex: none;
+    aspect-ratio: 4 / 3;
+  }
+
+  .gl-a,
+  .gl-v,
+  .gl-f {
+    grid-column: 1 / -1;
+  }
+
+  .gl-a a {
+    aspect-ratio: 3 / 2;
+  }
+
+  .gl-f a {
+    aspect-ratio: 16 / 7;
+  }
+
+  .gl-d a {
+    aspect-ratio: 3 / 4;
+  }
+
+  .gl-media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Phones: one column */
+@media (max-width: 560px) {
+  .gl-board {
+    grid-template-columns: 1fr;
+  }
+
+  .gl-item {
+    box-shadow: -6px 6px 0 var(--tab);
+  }
+
+  .gl-d a,
+  .gl-f a {
+    aspect-ratio: 4 / 3;
+  }
+
+  .gl-lightbox {
+    padding: 16px;
+  }
+
+  .gl-lightbox img {
+    max-height: 62vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-item,
+  .gl-lightbox:target {
+    animation: none;
+  }
+
+  .gl-item:hover,
+  .gl-item:focus-within {
+    transform: none;
+  }
+}

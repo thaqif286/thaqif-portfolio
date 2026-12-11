@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Thaqif | My Favourites</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <!-- Styles for this page (loads after style.css) -->
+    <link rel="stylesheet" href="favourites.css" />
+    <link rel="stylesheet" href="transition.css" />
+    <!-- Covers the page on arrival so the transition doesn't flash -->
+    <script>
+      try {
+        if (sessionStorage.getItem("pt-label"))
+          document.documentElement.classList.add("pt-entering");
+      } catch (e) {}
+    </script>
+  </head>
+
+  <body>
+    <!-- Navigation Menu -->
+    <nav class="navbar">
+      <h2 class="logo">My<span>Portfolio.</span></h2>
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="Family.html">Family</a>
+        <a href="skills.html">Skills</a>
+        <a href="experience.html">Experience</a>
+        <a href="favourites.html" aria-current="page">favourites</a>
+        <a href="Education.html">Education</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+
+    <!--
+      IMAGES: save these in a folder called "images" next to this page.
+        images/club-crest.png     Arsenal crest (square, transparent PNG)
+        images/song-1-cover.jpg   cover art for song 1 (square)
+        images/song-2-cover.jpg   cover art for song 2 (square)
+        images/song-3-cover.jpg   cover art for song 3 (square)
+        images/declan-rice.jpg    photo of Declan Rice (square-ish)
+    -->
+    <main>
+      <!-- Intro -->
+      <section class="fv-intro">
+        <h1 class="fv-title">My favourites.</h1>
+        <p class="fv-lead">
+          The songs I keep replaying, the club I support, and a few other things
+          that say a bit more about me than a CV does.
+        </p>
+      </section>
+
+      <!--
+        1. SONGS
+        Put song-1.mp3, song-2.mp3 and song-3.mp3 in the same folder as this
+        page, then replace the [Song title], [Artist name] and [Why I like it]
+        text. Want a fourth song? Copy a whole <article class="fv-song"> block
+        and change the number in the file name.
+
+        TIP: the card colour comes from --tab. Use a colour from the cover art,
+        for example style="--tab: #ef0107" for a red card.
+      -->
+      <section class="fv-songs">
+        <div class="fv-head">
+          <h2>On repeat</h2>
+          <p>Three songs I keep coming back to. Press play.</p>
+        </div>
+
+        <div class="fv-tracklist">
+          <!-- Song 1 -->
+          <article class="fv-song" style="--tab: var(--tab-sun)">
+            <div class="fv-disc" aria-hidden="true">
+              <img class="fv-cover" src="songimage1.jpg" alt="" />
+            </div>
+
+            <div class="fv-song-info">
+              <h3>American Wedding</h3>
+              <p class="fv-artist">Frank Ocean</p>
+            </div>
+
+            <p class="fv-now" aria-hidden="true">
+              <span class="fv-eq"><i></i><i></i><i></i><i></i></span>
+            </p>
+
+            <div class="fv-deck">
+              <audio controls preload="none" src="Musicaudio1.mp3"></audio>
+
+              <!-- Custom player (shown by songs.js; the plain player above is
+                   the fallback if JavaScript is off) -->
+              <div class="fv-custom" hidden>
+                <div class="fv-progress">
+                  <span class="fv-time fv-cur">0:00</span>
+                  <input
+                    class="fv-seek"
+                    type="range"
+                    min="0"
+                    max="1000"
+                    value="0"
+                    step="1"
+                    aria-label="Seek"
+                  />
+                  <span class="fv-time fv-dur">0:00</span>
+                </div>
+
+                <div class="fv-controls">
+                  <span></span>
+
+                  <div class="fv-transport">
+                    <button
+                      class="fv-skip fv-back"
+                      type="button"
+                      aria-label="Back 10 seconds"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M11 6.5v11a.8.8 0 0 1-1.25.66l-7-5.5a.8.8 0 0 1 0-1.32l7-5.5A.8.8 0 0 1 11 6.5zM21.5 6.5v11a.8.8 0 0 1-1.25.66l-7-5.5a.8.8 0 0 1 0-1.32l7-5.5a.8.8 0 0 1 1.25.66z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </button>
+
+                    <button class="fv-play" type="button" aria-label="Play">
+                      <svg
+                        class="fv-icon-play"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                      <svg
+                        class="fv-icon-pause"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <rect
+                          x="6"
+                          y="4"
+                          width="4.5"
+                          height="16"
+                          rx="1.4"
+                          fill="currentColor"
+                        />
+                        <rect
+                          x="13.5"
+                          y="4"
+                          width="4.5"
+                          height="16"
+                          rx="1.4"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </button>
+
+                    <button
+                      class="fv-skip fv-fwd"
+                      type="button"
+                      aria-label="Forward 10 seconds"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M11 6.5v11a.8.8 0 0 1-1.25.66l-7-5.5a.8.8 0 0 1 0-1.32l7-5.5A.8.8 0 0 1 11 6.5zM21.5 6.5v11a.8.8 0 0 1-1.25.66l-7-5.5a.8.8 0 0 1 0-1.32l7-5.5a.8.8 0 0 1 1.25.66z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <label class="fv-vol">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4z"
+                        fill="currentColor"
+                      />
+                      <path
+                        d="M15.5 8.5a5 5 0 0 1 0 7"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    <span class="fv-sr">Volume</span>
+                    <input
+                      class="fv-volume"
+                      type="range"
+                      min="0"
+                      max="1"
+                      value="0.8"
+                      step="0.01"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <p class="fv-msg" role="status" aria-live="polite"></p>
+            </div>
+          </article>
+
+          <!-- Song 2 -->
+          <article class="fv-song" style="--tab: var(--tab-coral)">
+            <div class="fv-disc" aria-hidden="true">
+              <img class="fv-cover" src="songimage2.jpg" alt="" />
+            </div>
+
+            <div class="fv-song-info">
+              <h3>Sunday Morning</h3>
+              <p class="fv-artist">Maroon 5</p>
+            </div>
+
+            <p class="fv-now" aria-hidden="true">
+              <span class="fv-eq"><i></i><i></i><i></i><i></i></span>
+            </p>
+
+            <div class="fv-deck">
+              <audio controls preload="none" src="Musicaudio2.mp3"></audio>
+
+              <div class="fv-custom" hidden>
+                <div class="fv-progress">
+                  <span class="fv-time fv-cur">0:00</span>
+                  <input
+                    class="fv-seek"
+                    type="range"
+                    min="0"
+                    max="1000"
+                    value="0"
+                    step="1"
+                    aria-label="Seek"
+                  />
+                  <span class="fv-time fv-dur">0:00</span>
+                </div>
+
+                <div class="fv-controls">
+                  <span></span>
+
+                  <div class="fv-transport">
+                    <button
+                      class="fv-skip fv-back"
+                      type="button"
+                      aria-label="Back 10 seconds"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M11 6.5v11a.8.8 0 0 1-1.25.66l-7-5.5a.8.8 0 0 1 0-1.32l7-5.5A.8.8 0 0 1 11 6.5zM21.5 6.5v11a.8.8 0 0 1-1.25.66l-7-5.5a.8.8 0 0 1 0-1.32l7-5.5a.8.8 0 0 1 1.25.66z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </button>
+
+                    <button class="fv-play" type="button" aria-label="Play">
+                      <svg
+                        class="fv-icon-play"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                      <svg
+                        class="fv-icon-pause"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <rect
+                          x="6"
+                          y="4"
+                          width="4.5"
+                          height="16"
+                          rx="1.4"
+                          fill="currentColor"
+                        />
+                        <rect
+                          x="13.5"
+                          y="4"
+                          width="4.5"
+                          height="16"
+                          rx="1.4"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </button>
+
+                    <button
+                      class="fv-skip fv-fwd"
+                      type="button"
+                      aria-label="Forward 10 seconds"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M11 6.5v11a.8.8 0 0 1-1.25.66l-7-5.5a.8.8 0 0 1 0-1.32l7-5.5A.8.8 0 0 1 11 6.5zM21.5 6.5v11a.8.8 0 0 1-1.25.66l-7-5.5a.8.8 0 0 1 0-1.32l7-5.5a.8.8 0 0 1 1.25.66z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <label class="fv-vol">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4z"
+                        fill="currentColor"
+                      />
+                      <path
+                        d="M15.5 8.5a5 5 0 0 1 0 7"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    <span class="fv-sr">Volume</span>
+                    <input
+                      class="fv-volume"
+                      type="range"
+                      min="0"
+                      max="1"
+                      value="0.8"
+                      step="0.01"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <p class="fv-msg" role="status" aria-live="polite"></p>
+            </div>
+          </article>
+
+          <!-- Song 3 -->
+          <article class="fv-song" style="--tab: var(--tab-mint)">
+            <div class="fv-disc" aria-hidden="true">
+              <img class="fv-cover" src="songimage3.jpg" alt="" />
+            </div>
+
+            <div class="fv-song-info">
+              <h3>MUTT (feat. Chris Brown)</h3>
+              <p class="fv-artist">Leon Thomas,Chris Brown</p>
+            </div>
+
+            <p class="fv-now" aria-hidden="true">
+              <span class="fv-eq"><i></i><i></i><i></i><i></i></span>
+            </p>
+
+            <div class="fv-deck">
+              <audio controls preload="none" src="Musicaudio3.mp3"></audio>
+
+              <div class="fv-custom" hidden>
+                <div class="fv-progress">
+                  <span class="fv-time fv-cur">0:00</span>
+                  <input
+                    class="fv-seek"
+                    type="range"
+                    min="0"
+                    max="1000"
+                    value="0"
+                    step="1"
+                    aria-label="Seek"
+                  />
+                  <span class="fv-time fv-dur">0:00</span>
+                </div>
+
+                <div class="fv-controls">
+                  <span></span>
+
+                  <div class="fv-transport">
+                    <button
+                      class="fv-skip fv-back"
+                      type="button"
+                      aria-label="Back 10 seconds"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M11 6.5v11a.8.8 0 0 1-1.25.66l-7-5.5a.8.8 0 0 1 0-1.32l7-5.5A.8.8 0 0 1 11 6.5zM21.5 6.5v11a.8.8 0 0 1-1.25.66l-7-5.5a.8.8 0 0 1 0-1.32l7-5.5a.8.8 0 0 1 1.25.66z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </button>
+
+                    <button class="fv-play" type="button" aria-label="Play">
+                      <svg
+                        class="fv-icon-play"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                      <svg
+                        class="fv-icon-pause"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <rect
+                          x="6"
+                          y="4"
+                          width="4.5"
+                          height="16"
+                          rx="1.4"
+                          fill="currentColor"
+                        />
+                        <rect
+                          x="13.5"
+                          y="4"
+                          width="4.5"
+                          height="16"
+                          rx="1.4"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </button>
+
+                    <button
+                      class="fv-skip fv-fwd"
+                      type="button"
+                      aria-label="Forward 10 seconds"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M11 6.5v11a.8.8 0 0 1-1.25.66l-7-5.5a.8.8 0 0 1 0-1.32l7-5.5A.8.8 0 0 1 11 6.5zM21.5 6.5v11a.8.8 0 0 1-1.25.66l-7-5.5a.8.8 0 0 1 0-1.32l7-5.5a.8.8 0 0 1 1.25.66z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <label class="fv-vol">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4z"
+                        fill="currentColor"
+                      />
+                      <path
+                        d="M15.5 8.5a5 5 0 0 1 0 7"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    <span class="fv-sr">Volume</span>
+                    <input
+                      class="fv-volume"
+                      type="range"
+                      min="0"
+                      max="1"
+                      value="0.8"
+                      step="0.01"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <p class="fv-msg" role="status" aria-live="polite"></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!--
+        2. FOOTBALL CLUB: Arsenal (CSS only, no JavaScript)
+        - Tabs: hidden radio buttons + labels.
+        - "Goal!": a hidden checkbox + label that triggers a burst and a chant.
+        - "Best night" replays by itself every time the tab is opened.
+        Put the crest in this folder as club-crest.png.
+      -->
+      <section class="fv-club">
+        <div class="fv-head">
+          <h2>My club</h2>
+          <p>The team I support, win or lose.</p>
+        </div>
+
+        <div class="fv-club-grid">
+          <!-- Scarf card -->
+          <div class="fv-scarf">
+            <input class="fv-goal-toggle" type="checkbox" id="fv-goal" />
+            <div class="fv-crest">
+              <img src="club-crest.jpg" alt="Arsenal crest" />
+            </div>
+            <h3>Arsenal FC</h3>
+            <p class="fv-motto">
+              Victoria Concordia Crescit: victory comes from harmony.
+            </p>
+            <label class="fv-goal" for="fv-goal">Goal!</label>
+            <p class="fv-chant">GOOOAL! Arsenal score!</p>
+            <span class="fv-burst" aria-hidden="true"></span>
+          </div>
+
+          <!-- Tabs -->
+          <article class="fv-matchday">
+            <input
+              class="fv-radio"
+              type="radio"
+              name="fv-tab"
+              id="fvr-club"
+              checked
+            />
+            <input
+              class="fv-radio"
+              type="radio"
+              name="fv-tab"
+              id="fvr-player"
+            />
+            <input class="fv-radio" type="radio" name="fv-tab" id="fvr-night" />
+
+            <div class="fv-tabs">
+              <label
+                class="fv-tab"
+                for="fvr-club"
+                style="--t: var(--arsenal-red)"
+                >The club</label
+              >
+              <label
+                class="fv-tab"
+                for="fvr-player"
+                style="--t: var(--arsenal-navy)"
+                >My player</label
+              >
+              <label
+                class="fv-tab"
+                for="fvr-night"
+                style="--t: var(--arsenal-gold)"
+                >Best night</label
+              >
+            </div>
+
+            <!-- Panel 1: the club -->
+            <div class="fv-panel fv-p-club" style="--t: var(--arsenal-red)">
+              <dl>
+                <div>
+                  <dt>Club</dt>
+                  <dd>Arsenal FC, the Gunners</dd>
+                </div>
+                <div>
+                  <dt>League</dt>
+                  <dd>Premier League</dd>
+                </div>
+                <div>
+                  <dt>Home ground</dt>
+                  <dd>Emirates Stadium, London</dd>
+                </div>
+                <div>
+                  <dt>Colours</dt>
+                  <dd>Red and white</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Panel 2: favourite player -->
+            <div
+              class="fv-panel fv-player fv-p-player"
+              style="--t: var(--arsenal-navy)"
+            >
+              <div class="fv-shirt-wrap" aria-hidden="true">
+                <div class="fv-shirt">
+                  <span class="fv-shirt-name">RICE</span>
+                  <span class="fv-shirt-number">41</span>
+                </div>
+              </div>
+              <div class="fv-player-text">
+                <img class="fv-player-photo" alt="Declan Rice" />
+                <h3>Declan Rice</h3>
+                <p class="fv-player-role">Midfielder, number 41</p>
+                <p>always been my one of the best midfielder in this era</p>
+              </div>
+            </div>
+
+            <!-- Panel 3: best night (plays by itself when the tab opens) -->
+            <div
+              class="fv-panel fv-night fv-p-night"
+              style="--t: var(--arsenal-gold)"
+            >
+              <p class="fv-night-label">
+                Champions League quarter-final, first leg
+              </p>
+
+              <div class="fv-score">
+                <span class="fv-team">Arsenal</span>
+                <span class="fv-digits"
+                  ><b class="fv-home"></b><i>-</i><b>0</b></span
+                >
+                <span class="fv-team">Real Madrid</span>
+              </div>
+
+              <div class="fv-timeline" aria-hidden="true">
+                <div class="fv-fill"></div>
+                <span class="fv-dot" style="--at: 64.4%; --d: 3.87s"></span>
+                <span class="fv-dot" style="--at: 77.8%; --d: 4.67s"></span>
+                <span class="fv-dot" style="--at: 83.3%; --d: 5s"></span>
+              </div>
+
+              <ol class="fv-goals">
+                <li style="--d: 3.87s">
+                  <span>58'</span> Declan Rice, free-kick
+                </li>
+                <li style="--d: 4.67s">
+                  <span>70'</span> Declan Rice, free-kick
+                </li>
+                <li style="--d: 5s"><span>75'</span> Mikel Merino</li>
+              </ol>
+
+              <p class="fv-clock" aria-hidden="true">Full time</p>
+
+              <p class="fv-night-note">
+                Arsenal 3-0 Real Madrid at the Emirates Stadium, 8 April 2025.
+                My best memory as a fan.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAVOURITE MOVIES (CSS only). -->
+      <section class="fv-movies">
+        <div class="fv-head">
+          <h2>My movies</h2>
+          <p>Pick a poster.</p>
+        </div>
+
+        <div class="fv-cinema">
+          <input
+            class="fv-film-radio"
+            type="radio"
+            name="fv-film"
+            id="fv-m1"
+            checked
+            aria-label="Show movie 1"
+          />
+          <input
+            class="fv-film-radio"
+            type="radio"
+            name="fv-film"
+            id="fv-m2"
+            aria-label="Show movie 2"
+          />
+
+          <!-- Movie 1 -->
+          <article class="fv-film fv-film-1" style="--accent: #e0b81f">
+            <h3>The Interstellar</h3>
+            <p class="fv-meta">
+              <span>R</span> <span>2h 49m</span> <span>Sci-fi, Drama</span>
+            </p>
+            <p>
+              Former pilot who travels through a wormhole in search of a new
+              home for humanity as crop blight and famine threaten Earth
+            </p>
+            <a
+              class="fv-trailer"
+              href="https://youtu.be/zSWdZVtXT7E?si=_d1Gdi9Z8MeBueFc"
+              target="_blank"
+              rel="noopener"
+              >Watch trailer</a
+            >
+            <p class="fv-credits">
+              Director: Christopher Nolan. Stars: Matthew McConaughey
+            </p>
+          </article>
+
+          <!-- Movie 2 -->
+          <article class="fv-film fv-film-2" style="--accent: #e5484d">
+            <h3>Se7en (Seven)</h3>
+            <p class="fv-meta">
+              <span>R</span> <span>2h 17m</span> <span>Mystery,crime</span>
+            </p>
+            <p> Following two detectives hunting a serial killer who stages murders around the seven deadly sins</p>
+            <a
+              class="fv-trailer"
+              href="https://youtu.be/KPOuJGkpblk?si=R_EkB6YEYLWlDA1N"
+              target="_blank"
+              rel="noopener"
+              >Watch trailer</a
+            >
+            <p class="fv-credits">Director: David Fincher. Stars: Brad Pitt</p>
+          </article>
+
+          <div class="fv-posters">
+            <label
+              class="fv-poster fv-poster-1"
+              for="fv-m1"
+              style="--accent: #e0b81f; --img: url(&quot;movie-1.jpg&quot;)"
+              ><span>The Interstellar</span></label
+            >
+            <label
+              class="fv-poster fv-poster-2"
+              for="fv-m2"
+              style="--accent: #e5484d; --img: url(&quot;movie-2.jpg&quot;)"
+              ><span>SE7EN (SEVEN)</span></label
+            >
+            
+        </div>
+      </section>
+
+      <!-- 3. OTHER FAVOURITES -->
+      <section class="fv-more">
+        <div class="fv-head">
+          <h2>A few more</h2>
+          <p>Small things, big opinions.</p>
+        </div>
+
+        <div class="fv-facts">
+          <article class="fv-fact" style="--tab: var(--tab-sun)">
+            <h3>Favourite food</h3>
+            <p>Chicken Rice</p>
+          </article>
+          <article class="fv-fact" style="--tab: var(--tab-coral)">
+            <h3>Favourite drink</h3>
+            <p>Ice Tea</p>
+          </article>
+          <article class="fv-fact" style="--tab: var(--tab-mint)">
+            <h3>series</h3>
+            <p>Attack on Titan</p>
+          </article>
+          <article class="fv-fact" style="--tab: var(--tab-lilac)">
+            <h3>Game</h3>
+            <p>Mobile Legends : Bang Bang</p>
+          </article>
+          <article class="fv-fact" style="--tab: var(--tab-sun)">
+            <h3>Hobby</h3>
+            <p>Football</p>
+          </article>
+          <article class="fv-fact" style="--tab: var(--tab-coral)">
+            <h3>Favourite place</h3>
+            <p>My House</p>
+          </article>
+        </div>
+
+        <!--
+          THIS OR THAT
+          The highlighted side is my pick. To change it, move
+          class="is-picked" to the other <span> in that pair.
+        -->
+        <h3 class="fv-either-title">This or that</h3>
+        <ul class="fv-either">
+          <li>
+            <span class="is-picked">Coffee</span>
+            <span>Tea</span>
+          </li>
+          <li>
+            <span>Sunrise</span>
+            <span class="is-picked">Sunset</span>
+          </li>
+          <li>
+            <span class="is-picked">Books</span>
+            <span>Movies</span>
+          </li>
+          <li>
+            <span>Beach</span>
+            <span class="is-picked">Mountains</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Closing band -->
+      <section class="fv-close">
+        <p>Got a song I should hear?</p>
+        <a class="btn" href="contact.html">Send it my way</a>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 Thaqif | My Personal Portfolio</p>
+      <p>Designed and Developed by Thaqif</p>
+    </footer>
+
+    <script src="songs.js"></script>
+    <!-- favourites.js is no longer needed: the club section is CSS only -->
+    <!-- Page transition (must be last, just before </body>) -->
+    <script src="transition.js"></script>
+  </body>
+</html>
